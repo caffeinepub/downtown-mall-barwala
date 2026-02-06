@@ -1,0 +1,72 @@
+{
+  "kind": "build_request",
+  "title": "Fix missing photos by correcting asset paths and filenames",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Investigate and fix why mall photos are not visible in the deployed preview by ensuring every image referenced by the UI exists in `frontend/public/assets/generated/` and that the code references the correct filenames (including correct file extensions and any `.dim_*` suffixes).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Photos not visible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All image files referenced by the gallery configuration and sections exist under `frontend/public/assets/generated/` in the deployed build output.",
+        "No `<img>` in the hero section, design shop image block, or categorized gallery points to a non-existent filename/extension (no 404s for `/assets/generated/*` in the browser network tab).",
+        "Photos render correctly in the deployed preview on both mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Make image URL generation robust to non-root deployments by constructing all `/assets/generated/...` URLs using the app base URL (e.g., `import.meta.env.BASE_URL`) rather than hard-coded absolute-root paths, and apply this consistently in `HeroSection`, `DesignShopAreaSection`, and the `mallGalleryConfig`-driven gallery.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Photos not visible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the app is served from a non-root base path, all images in the hero, design shop image, and gallery still load successfully (no broken images due to leading `/`).",
+        "There is a single reusable helper/utility (or equivalent centralized approach) used to build generated-asset URLs consistently across the affected components/config.",
+        "Existing user-facing text remains in English."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add user-visible handling for missing/broken images in the gallery so that if an image fails to load, the UI shows a clean fallback state (e.g., a neutral placeholder block and readable text like \"Image unavailable\") instead of a blank/broken image icon, without breaking layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Photos not visible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If an image file is missing or fails to load, the gallery tile displays a consistent fallback UI and the grid layout remains intact.",
+        "Fallback behavior does not prevent other images from rendering and does not crash the lightbox behavior for working images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under `frontend/src/components/ui` or the immutable hook entrypoints listed in SYSTEM_CONTEXT.",
+    "Keep the backend as a single-actor Motoko canister; no backend changes are required for this fix."
+  ],
+  "nonGoals": [
+    "Adding new photo categories or changing the intended category order.",
+    "Introducing new authentication or admin interfaces for managing photos."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

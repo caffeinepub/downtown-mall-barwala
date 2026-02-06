@@ -1,0 +1,65 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-investigate-and-fix-why-mall-photos-are-not-visible-in-the-deployed-preview-by-ensuring-every-image-referenced-by-the-ui-exists-in-frontend-public-assets-generated-and-that-the-code-references-the-correct-filenames-including-correct-file-extensions-and-any-dim-suffixes",
+      "featureTitle": "Investigate and fix why mall photos are not visible in the deployed preview by ensuring every image referenced by the UI exists in `frontend/public/assets/generated/` and that the code references the correct filenames (including correct file extensions and any `.dim_*` suffixes).",
+      "files": [
+        "frontend/src/components/marketing/gallery/mallGalleryConfig.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-image-url-generation-robust-to-non-root-deployments-by-constructing-all-assets-generated-urls-using-the-app-base-url-e-g-import-meta-env-base-url-rather-than-hard-coded-absolute-root-paths-and-apply-this-consistently-in-herosection-designshopareasection-and-the-mallgalleryconfig-driven-gallery",
+      "featureTitle": "Make image URL generation robust to non-root deployments by constructing all `/assets/generated/...` URLs using the app base URL (e.g., `import.meta.env.BASE_URL`) rather than hard-coded absolute-root paths, and apply this consistently in `HeroSection`, `DesignShopAreaSection`, and the `mallGalleryConfig`-driven gallery.",
+      "files": [
+        "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+        "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/utils/generatedAssets.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-user-visible-handling-for-missing-broken-images-in-the-gallery-so-that-if-an-image-fails-to-load-the-ui-shows-a-clean-fallback-state-e-g-a-neutral-placeholder-block-and-readable-text-like-image-unavailable-instead-of-a-blank-broken-image-icon-without-breaking-layout",
+      "featureTitle": "Add user-visible handling for missing/broken images in the gallery so that if an image fails to load, the UI shows a clean fallback state (e.g., a neutral placeholder block and readable text like \"Image unavailable\") instead of a blank/broken image icon, without breaking layout.",
+      "files": [
+        "frontend/src/components/marketing/components/MallPhotoGallery.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

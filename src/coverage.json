@@ -1,0 +1,86 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T04:45:14.028Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-14",
+        "summary": "Investigate and fix why mall photos are not visible in the deployed preview by ensuring every image referenced by the UI exists in `frontend/public/assets/generated/` and that the code references the correct filenames (including correct file extensions and any `.dim_*` suffixes).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+          "frontend/public/assets/generated/0f897776-78c7-4837-8369-fa90114a1e91.jpeg",
+          "frontend/public/assets/generated/2c08b2e0-7190-4cce-99ef-38862b9ecafc.jpeg",
+          "frontend/public/assets/generated/2c81f45f-59d5-4d2b-8d7a-67af596dcb99.jpeg",
+          "frontend/public/assets/generated/33e941b0-bc52-4740-a433-4ae20a0c86f4.jpeg",
+          "frontend/public/assets/generated/37ddc8fc-4eba-4e3f-b30b-102fc1cbfd79.jpeg",
+          "frontend/public/assets/generated/4fe41102-4a4b-4a14-8963-178daf2cf71f.jpeg",
+          "frontend/public/assets/generated/50b32760-6979-4417-a71e-84b11b7ec45e.jpeg",
+          "frontend/public/assets/generated/5cc9854c-8a4f-441a-ae02-75309f8296cb.jpeg",
+          "frontend/public/assets/generated/7e000958-7d64-400c-a13f-a2c5e5858c6c.jpeg",
+          "frontend/public/assets/generated/810665a9-8058-428d-bebb-e95a01727b00.jpeg",
+          "frontend/public/assets/generated/8e83b9f3-f268-412f-97fb-a7e803cd32f1.jpeg",
+          "frontend/public/assets/generated/IMG_8664.jpeg",
+          "frontend/public/assets/generated/IMG_8665.jpeg",
+          "frontend/public/assets/generated/b15fe505-f842-4cb0-ad64-eba920addfbe.jpeg",
+          "frontend/public/assets/generated/b76c6f68-6d2b-4888-b207-428f7dcba5be.jpeg",
+          "frontend/public/assets/generated/c98837d3-b47d-48ba-bf3d-fc11fdae344a.jpeg",
+          "frontend/public/assets/generated/e0b57426-1868-43db-85f7-f48e6a947391.jpeg"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/gallery/mallGalleryConfig.ts"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Make image URL generation robust to non-root deployments by constructing all `/assets/generated/...` URLs using the app base URL (e.g., `import.meta.env.BASE_URL`) rather than hard-coded absolute-root paths, and apply this consistently in `HeroSection`, `DesignShopAreaSection`, and the `mallGalleryConfig`-driven gallery.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/generatedAssets.ts",
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+          "frontend/src/components/marketing/gallery/mallGalleryConfig.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/generatedAssets.ts",
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+          "frontend/src/components/marketing/gallery/mallGalleryConfig.ts"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add user-visible handling for missing/broken images in the gallery so that if an image fails to load, the UI shows a clean fallback state (e.g., a neutral placeholder block and readable text like \"Image unavailable\") instead of a blank/broken image icon, without breaking layout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/components/MallPhotoGallery.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/components/MallPhotoGallery.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/marketing/components/MallPhotoGallery.tsx",
+    "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+    "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+    "frontend/src/components/marketing/sections/HeroSection.tsx",
+    "frontend/src/utils/generatedAssets.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

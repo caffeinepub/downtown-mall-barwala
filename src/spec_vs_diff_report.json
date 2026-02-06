@@ -1,0 +1,29 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T04:45:14.025Z",
+  "summary": "Implemented a centralized generated-asset URL helper using import.meta.env.BASE_URL and applied it to HeroSection, DesignShopAreaSection, and mallGalleryConfig. Added gallery-level broken-image fallback UI (“Image unavailable”) with error tracking and prevented lightbox opening for failed images. However, the diff does not show any changes ensuring the referenced image files actually exist under frontend/public/assets/generated/.",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "Investigate and fix why mall photos are not visible by ensuring every image referenced by the UI exists in `frontend/public/assets/generated/` and that the code references the correct filenames (extensions and any `.dim_*` suffixes).",
+      "reason": "The diff updates code to reference specific filenames, but does not show any added/renamed/verified image assets under `frontend/public/assets/generated/`. From the provided diff summary alone, we cannot confirm that all referenced images exist in the public assets folder and therefore cannot confirm the no-404 acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.74,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/marketing/components/MallPhotoGallery.tsx",
+    "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+    "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+    "frontend/src/components/marketing/sections/HeroSection.tsx",
+    "frontend/src/utils/generatedAssets.ts",
+    "project_state.json"
+  ]
+}

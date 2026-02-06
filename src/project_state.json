@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Website for \"downtown mall barwala\" showcasing the mall's design shop area with a Book Now button and contact details.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Deployed site: photos/images are not visible in the preview."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-single-page-marketing-website-for-the-project-name-downtown-mall-barwala-with-a-clear-layout-that-includes-1-a-hero-section-2-a-design-shop-area-showcase-section-3-a-prominent-book-now-call-to-action-and-4-a-contact-details-section",
+      "title": "Create a responsive single-page marketing website for the project name “Downtown Mall Barwala” with a clear layout that includes: (1) a hero section, (2) a “Design Shop Area” showcase section, (3) a prominent “Book Now” call-to-action, and (4) a contact details section.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-design-shop-area-section-that-visually-showcases-the-shop-area-using-a-short-description-plus-an-image-gallery-block-using-generated-static-images",
+      "title": "Implement a “Design Shop Area” section that visually showcases the shop area using a short description plus an image/gallery block (using generated static images).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-book-now-button-that-opens-a-booking-inquiry-form-name-phone-email-preferred-date-time-message-on-submit-store-the-inquiry-and-show-a-success-confirmation-to-the-user",
+      "title": "Add a “Book Now” button that opens a booking/inquiry form (name, phone/email, preferred date/time, message). On submit, store the inquiry and show a success confirmation to the user.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-details-section-that-displays-contact-information-phone-email-address-and-a-get-in-touch-area-if-specific-contact-values-are-not-provided-show-clearly-marked-placeholder-values-that-can-be-replaced-later",
+      "title": "Add a contact details section that displays contact information (phone, email, address) and a “Get in touch” area. If specific contact values are not provided, show clearly marked placeholder values that can be replaced later.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-colors-typography-spacing-and-component-styling-suitable-for-a-modern-mall-design-retail-website-and-use-it-consistently-across-all-sections-do-not-use-a-blue-purple-primary-palette",
+      "title": "Apply a coherent visual theme (colors, typography, spacing, and component styling) suitable for a modern mall/design retail website, and use it consistently across all sections. Do not use a blue+purple primary palette.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-generated-images-to-the-project-and-render-them-in-the-homepage-sections-hero-design-shop-area-store-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add required generated images to the project and render them in the homepage sections (hero + design shop area). Store images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-marketing-sections-herosection-tsx-to-use-one-of-the-uploaded-images-as-the-hero-image-replacing-assets-generated-downtown-mall-hero-dim-1920x1080-png",
+      "title": "Update `frontend/src/components/marketing/sections/HeroSection.tsx` to use one of the uploaded images as the hero image (replacing `/assets/generated/downtown-mall-hero.dim_1920x1080.png`).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-marketing-sections-designshopareasection-tsx-to-display-a-responsive-image-gallery-using-the-uploaded-images-not-just-a-single-image-the-gallery-should-work-well-on-mobile-and-desktop-grid-or-carousel-is-acceptable",
+      "title": "Update `frontend/src/components/marketing/sections/DesignShopAreaSection.tsx` to display a responsive image gallery using the uploaded images (not just a single image). The gallery should work well on mobile and desktop (grid or carousel is acceptable).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-design-shop-area-section-to-display-a-responsive-gallery-that-groups-the-uploaded-images-into-ordered-categories-with-english-headings-in-this-order-1-main-entry-2-walkthrough-3-parking-4-cafes-5-restaurants-each-category-should-render-its-assigned-images-in-a-mobile-friendly-layout-grid-and-or-carousel-and-preserve-the-per-category-order-defined-in-code",
+      "title": "Update the Design Shop Area section to display a responsive gallery that groups the uploaded images into ordered categories with English headings in this order: (1) Main Entry, (2) Walkthrough, (3) Parking, (4) Cafes, (5) Restaurants. Each category should render its assigned images in a mobile-friendly layout (grid and/or carousel), and preserve the per-category order defined in code.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-single-maintainable-gallery-configuration-e-g-a-typed-array-object-that-maps-each-of-the-17-uploaded-images-to-exactly-one-of-the-five-categories-main-entry-walkthrough-parking-cafes-restaurants-so-future-reordering-and-recategorization-does-not-require-editing-jsx-markup-in-multiple-places",
+      "title": "Create a single, maintainable gallery configuration (e.g., a typed array/object) that maps each of the 17 uploaded images to exactly one of the five categories (Main Entry / Walkthrough / Parking / Cafes / Restaurants), so future reordering and recategorization does not require editing JSX markup in multiple places.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-investigate-and-fix-why-mall-photos-are-not-visible-in-the-deployed-preview-by-ensuring-every-image-referenced-by-the-ui-exists-in-frontend-public-assets-generated-and-that-the-code-references-the-correct-filenames-including-correct-file-extensions-and-any-dim-suffixes",
+      "title": "Investigate and fix why mall photos are not visible in the deployed preview by ensuring every image referenced by the UI exists in `frontend/public/assets/generated/` and that the code references the correct filenames (including correct file extensions and any `.dim_*` suffixes).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-image-url-generation-robust-to-non-root-deployments-by-constructing-all-assets-generated-urls-using-the-app-base-url-e-g-import-meta-env-base-url-rather-than-hard-coded-absolute-root-paths-and-apply-this-consistently-in-herosection-designshopareasection-and-the-mallgalleryconfig-driven-gallery",
+      "title": "Make image URL generation robust to non-root deployments by constructing all `/assets/generated/...` URLs using the app base URL (e.g., `import.meta.env.BASE_URL`) rather than hard-coded absolute-root paths, and apply this consistently in `HeroSection`, `DesignShopAreaSection`, and the `mallGalleryConfig`-driven gallery.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-user-visible-handling-for-missing-broken-images-in-the-gallery-so-that-if-an-image-fails-to-load-the-ui-shows-a-clean-fallback-state-e-g-a-neutral-placeholder-block-and-readable-text-like-image-unavailable-instead-of-a-blank-broken-image-icon-without-breaking-layout",
+      "title": "Add user-visible handling for missing/broken images in the gallery so that if an image fails to load, the UI shows a clean fallback state (e.g., a neutral placeholder block and readable text like \"Image unavailable\") instead of a blank/broken image icon, without breaking layout.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website for Downtown Mall Barwala featuring a design shop area section, a \"Book Now\" button, and contact details.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend support to store and retrieve booking/inquiry submissions, including: a stable data model, an add/create method, and an admin/read method to list submissions (for later viewing).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add the 17 user-uploaded images to the frontend as static assets under `frontend/public/assets/generated/`, using web-safe filenames, and ensure they are included in the build output.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Arrange the uploaded photos in a specific order/grouping on the website (e.g., main entry, walkthrough, parking, cafes, restaurants).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add the 17 user-uploaded images to the frontend as static assets under `frontend/public/assets/generated/`, renaming them to web-safe, descriptive filenames (lowercase, hyphenated, no spaces) while preserving their original file extensions.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "downtown mall barwala",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

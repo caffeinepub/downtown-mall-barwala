@@ -1,0 +1,154 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix missing mall photos by correcting generated-asset references and robust base-path URL building",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Correct gallery and section image filenames so every referenced generated asset exists and renders in deployed preview.",
+      "acceptanceCriteria": [
+        "All image files referenced by the gallery configuration and sections exist under `frontend/public/assets/generated/` in the deployed build output.",
+        "No `<img>` in the hero section, design shop image block, or categorized gallery points to a non-existent filename/extension (no 404s for `/assets/generated/*` in the browser network tab).",
+        "Photos render correctly in the deployed preview on both mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+          "operation": "modify",
+          "description": "Replace the currently-referenced non-existent generated filenames (e.g., main-entry-01.jpeg, walkthrough-01.jpeg, etc.) with the actual existing filenames under `frontend/public/assets/generated/` (e.g., the available *.jpeg assets) while keeping the existing category list and order."
+        },
+        {
+          "path": "frontend/public/assets/generated/0f897776-78c7-4837-8369-fa90114a1e91.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/2c08b2e0-7190-4cce-99ef-38862b9ecafc.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/2c81f45f-59d5-4d2b-8d7a-67af596dcb99.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/33e941b0-bc52-4740-a433-4ae20a0c86f4.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/37ddc8fc-4eba-4e3f-b30b-102fc1cbfd79.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/4fe41102-4a4b-4a14-8963-178daf2cf71f.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/50b32760-6979-4417-a71e-84b11b7ec45e.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/5cc9854c-8a4f-441a-ae02-75309f8296cb.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/7e000958-7d64-400c-a13f-a2c5e5858c6c.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/810665a9-8058-428d-bebb-e95a01727b00.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/8e83b9f3-f268-412f-97fb-a7e803cd32f1.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/IMG_8664.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/IMG_8665.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/b15fe505-f842-4cb0-ad64-eba920addfbe.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/b76c6f68-6d2b-4888-b207-428f7dcba5be.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/c98837d3-b47d-48ba-bf3d-fc11fdae344a.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        },
+        {
+          "path": "frontend/public/assets/generated/e0b57426-1868-43db-85f7-f48e6a947391.jpeg",
+          "operation": "create",
+          "description": "Ensure this image file exists under `frontend/public/assets/generated/` so gallery references can resolve in the deployed build."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Centralize generated-asset URL construction using the app base URL and apply it across hero, design shop image, and the gallery config.",
+      "acceptanceCriteria": [
+        "When the app is served from a non-root base path, all images in the hero, design shop image, and gallery still load successfully (no broken images due to leading `/`).",
+        "There is a single reusable helper/utility (or equivalent centralized approach) used to build generated-asset URLs consistently across the affected components/config.",
+        "Existing user-facing text remains in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/generatedAssets.ts",
+          "operation": "create",
+          "description": "Create a small utility to build URLs for files under `assets/generated/` using `import.meta.env.BASE_URL` (e.g., a `getGeneratedAssetUrl(filename)` helper) so images work under non-root deployments."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Update the hero image `src` to use the centralized generated-asset URL helper (based on `import.meta.env.BASE_URL`) rather than a hard-coded absolute-root `/assets/generated/...` path."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx",
+          "operation": "modify",
+          "description": "Update the design shop image `src` to use the centralized generated-asset URL helper (based on `import.meta.env.BASE_URL`) rather than a hard-coded absolute-root `/assets/generated/...` path."
+        },
+        {
+          "path": "frontend/src/components/marketing/gallery/mallGalleryConfig.ts",
+          "operation": "modify",
+          "description": "Refactor the gallery config to reference generated assets via the centralized helper (or via filenames that are converted to URLs by a centralized approach) so config-driven images do not rely on leading `/` paths."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add a clean, layout-safe fallback UI for broken/missing images in the gallery without breaking lightbox for working images.",
+      "acceptanceCriteria": [
+        "If an image file is missing or fails to load, the gallery tile displays a consistent fallback UI and the grid layout remains intact.",
+        "Fallback behavior does not prevent other images from rendering and does not crash the lightbox behavior for working images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/components/MallPhotoGallery.tsx",
+          "operation": "modify",
+          "description": "Implement `onError` handling for gallery tile images to swap to a consistent fallback tile (neutral placeholder block + readable 'Image unavailable' text) while preserving the aspect ratio and grid layout; ensure failed images do not crash rendering and that lightbox still works for valid images."
+        }
+      ]
+    }
+  ]
+}

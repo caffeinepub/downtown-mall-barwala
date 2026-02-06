@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the single-page marketing layout with hero, design shop, booking, and contact sections, wrapped in MarketingLayout with toast notifications.",
+  "frontend/src/components/marketing/MarketingLayout.tsx": "Layout wrapper component that provides consistent structure with footer attribution for all marketing pages.",
+  "frontend/src/components/marketing/TopNav.tsx": "Sticky navigation bar with smooth scroll-to-section functionality and responsive mobile menu for accessing different page sections.",
+  "frontend/src/components/marketing/sections/HeroSection.tsx": "Hero section featuring the mall name, description, CTA buttons, and hero image with booking dialog integration, now using the centralized asset URL helper.",
+  "frontend/src/components/marketing/sections/DesignShopAreaSection.tsx": "Design shop showcase section displaying curated features, a hero image, and the complete categorized photo gallery, now using the centralized asset URL helper for proper base path support.",
+  "frontend/src/components/marketing/sections/BookNowSection.tsx": "Booking call-to-action section with feature highlights and prominent button to open the inquiry dialog.",
+  "frontend/src/components/marketing/sections/ContactSection.tsx": "Contact information section displaying phone, email, and address with placeholder indicators and icons.",
+  "frontend/src/components/marketing/marketingCopy.ts": "Centralized marketing copy for the design shop area including headline, description, and feature list.",
+  "frontend/src/components/marketing/ContactDetails.ts": "Contact information data with placeholder flags for phone, email, and address fields.",
+  "frontend/src/components/booking/BookingInquiryDialog.tsx": "Modal dialog form for collecting booking inquiries with validation, loading states, and success/error feedback.",
+  "frontend/src/hooks/useSubmitInquiry.ts": "React Query mutation hook for submitting booking inquiries to the backend with toast notifications.",
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color palette featuring terracotta/amber accents for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme including warm color palette, custom border radius, and Inter font family.",
+  "frontend/src/components/marketing/gallery/mallGalleryConfig.ts": "Gallery configuration defining five ordered categories (Main Entry, Walkthrough, Parking, Cafes, Restaurants) with 17 images mapped to actual UUID-based filenames using the centralized asset URL helper.",
+  "frontend/src/components/marketing/components/MallPhotoGallery.tsx": "Reusable gallery component that renders categorized image groups in a responsive grid with lightbox functionality and graceful error handling for missing images using fallback UI.",
+  "frontend/src/utils/generatedAssets.ts": "Utility function that builds URLs for generated assets using the app's base URL to ensure images work correctly when deployed to non-root paths."
+}
